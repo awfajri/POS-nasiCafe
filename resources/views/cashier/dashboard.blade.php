@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="space-y-6">
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <x-stat-card title="Antrean Pending" :value="$pendingCount" icon="receipt" color="warning" />
             <x-stat-card title="Sedang Diproses" :value="$processingCount" icon="shopping-bag" color="info" />
             <x-stat-card title="Selesai Hari Ini" :value="$completedToday" icon="success" color="success" />

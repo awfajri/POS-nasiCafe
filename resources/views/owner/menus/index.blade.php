@@ -74,8 +74,8 @@
                     type="submit"
                     class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-[#2b2d6e] hover:bg-[#202253] text-white transition shadow-xs whitespace-nowrap cursor-pointer"
                 >
-                    <x-lucide-filter class="w-4 h-4 shrink-0" />
-                    <span>Filter</span>
+                    <x-lucide-check class="w-4 h-4 shrink-0" />
+                    <span>Terapkan Filter</span>
                 </button>
 
                 @if (request()->hasAny(['search', 'category_id', 'low_stock']))
