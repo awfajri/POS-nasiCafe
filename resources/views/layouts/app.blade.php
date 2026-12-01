@@ -116,8 +116,8 @@
                         </a>
 
                         <div class="flex items-center gap-2">
-                            <!-- Profile Dropdown (disembunyikan di mobile karena sudah ada di menu hamburger) -->
-                            <div class="relative hidden sm:block" @click.outside="profileDropdown = false">
+                            <!-- Profile Dropdown (disembunyikan di mobile & tablet karena sudah ada di menu hamburger) -->
+                            <div class="relative hidden lg:block" @click.outside="profileDropdown = false">
                                 <button
                                     @click="profileDropdown = !profileDropdown"
                                     type="button"
@@ -269,9 +269,9 @@
                             @endforeach
                         </nav>
 
-                        <!-- Profil Kasir di kanan (disembunyikan di mobile karena sudah ada di menu hamburger) -->
+                        <!-- Profil Kasir di kanan (disembunyikan di mobile & tablet karena sudah ada di menu hamburger) -->
                         <div class="flex items-center gap-2">
-                            <div class="relative hidden sm:block" @click.outside="profileDropdown = false">
+                            <div class="relative hidden lg:block" @click.outside="profileDropdown = false">
                                 <button
                                     @click="profileDropdown = !profileDropdown"
                                     type="button"
