@@ -15,8 +15,6 @@
             <p class="mt-1 text-sm text-ink-muted">Gunakan kata sandi baru yang berbeda dan minimal 8 karakter.</p>
         </div>
 
-        <x-alert />
-
         <form method="POST" action="{{ route('password.update') }}"
                 x-data="{ showCurrent: false, showNew: false, loading: false }"
                 @submit="loading = true"

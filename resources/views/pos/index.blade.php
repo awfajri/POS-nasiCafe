@@ -58,8 +58,8 @@
                     @foreach ($categories as $category)
                         <button
                             type="button"
-                            @click="selectedCategory = @json((string) $category->id)"
-                            :class="selectedCategory === @json((string) $category->id)
+                            @click="selectedCategory = '{{ (string) $category->id }}'"
+                            :class="selectedCategory === '{{ (string) $category->id }}'
                                 ? 'bg-[#2b2d6e] text-white shadow-xs'
                                 : 'bg-slate-100 hover:bg-slate-200 text-slate-600'"
                             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition shrink-0 whitespace-nowrap"

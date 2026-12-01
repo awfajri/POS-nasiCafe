@@ -15,7 +15,7 @@
         </div>
 
         <!-- ===== 4 Kartu Ringkasan ===== -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <x-stat-card
                 title="Omzet Hari Ini"
                 :value="rupiah($todayRevenue)"

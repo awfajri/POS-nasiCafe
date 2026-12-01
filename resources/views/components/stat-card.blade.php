@@ -47,9 +47,9 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'bg-white rounded-3xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between space-y-4 hover:shadow-sm transition']) }}>
+<div {{ $attributes->merge(['class' => 'bg-white rounded-3xl border border-slate-200/90 p-3.5 sm:p-5 shadow-xs flex flex-col justify-between space-y-2.5 sm:space-y-4 hover:shadow-sm transition']) }}>
     <!-- Top Pill Banner (Design Presisi) -->
-    <div class="rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 {{ $theme['headerBg'] }}">
+    <div class="rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center gap-2 sm:gap-2.5 {{ $theme['headerBg'] }}">
         <div class="shrink-0 {{ $theme['iconColor'] }}">
             @if ($icon === 'money' || $icon === 'cash' || $icon === 'revenue' || $icon === 'income')
                 <x-lucide-circle-dollar-sign class="w-5 h-5" />
@@ -71,12 +71,12 @@
                 <x-lucide-layout-grid class="w-5 h-5" />
             @endif
         </div>
-        <span class="font-semibold text-sm {{ $theme['headerText'] }}">{{ $title }}</span>
+        <span class="font-semibold text-xs sm:text-sm leading-tight {{ $theme['headerText'] }}">{{ $title }}</span>
     </div>
 
     <!-- Main Value (Proporsional & Rapi untuk Nominal Rupiah) -->
     <div>
-        <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">{{ $value }}</p>
+        <p class="text-lg sm:text-3xl font-semibold tracking-tight text-slate-900 break-words">{{ $value }}</p>
     </div>
 
     <!-- Bottom Footer (Subtitle & Badge) -->

@@ -3,7 +3,13 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <div class="rounded-4xl border border-surface-border bg-surface-card p-5">
+    @php
+        $waNumber = preg_replace('/\D/', '', (string) config('nasicafe.cashier_whatsapp'));
+        $waTemplate = "Halo Admin/Owner NasiCafe, saya lupa kata sandi dan butuh reset akun:\n\nNama Lengkap: \nEmail: ";
+        $waResetUrl = 'https://wa.me/'.$waNumber.'?text='.rawurlencode($waTemplate);
+    @endphp
+
+    <div x-data="{ forgotModalOpen: false }" @keydown.escape.window="forgotModalOpen = false" class="rounded-4xl border border-surface-border bg-surface-card p-5">
 
         <form method="POST" action="{{ route('login.attempt') }}"
             x-data="{ show: false, loading: false }"
@@ -73,15 +79,13 @@
                     <span class="text-[12.5px] text-ink-primary">Ingat saya</span>
                 </label>
 
-                @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" class="text-[12.5px] font-medium text-brand-700 hover:text-brand-900 hover:underline">
-                        Lupa password?
-                    </a>
-                @else
-                    <a href="#" class="text-[12.5px] font-medium text-brand-700 hover:text-brand-900 hover:underline">
-                        Lupa password?
-                    </a>
-                @endif
+                <button
+                    type="button"
+                    @click="forgotModalOpen = true"
+                    class="text-[12.5px] font-medium text-brand-700 hover:text-brand-900 hover:underline focus:outline-none cursor-pointer"
+                >
+                    Lupa password?
+                </button>
             </div>
 
             <button
@@ -98,5 +102,89 @@
                 <a href="{{ route('register') }}" class="font-medium text-brand-700 hover:text-brand-900 hover:underline">Daftar</a>
             </p>
         </form>
+
+        <!-- Modal Informasi Lupa Password -->
+        <div
+            x-show="forgotModalOpen"
+            class="fixed inset-0 z-50 overflow-y-auto"
+            style="display: none;"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="forgot-password-modal-title"
+        >
+            <!-- Backdrop -->
+            <div
+                x-show="forgotModalOpen"
+                x-transition:enter="ease-out duration-200"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                x-transition:leave="ease-in duration-150"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0"
+                @click="forgotModalOpen = false"
+                class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs transition-opacity"
+            ></div>
+
+            <!-- Modal Card -->
+            <div class="flex min-h-full items-center justify-center p-4">
+                <div
+                    x-show="forgotModalOpen"
+                    x-transition:enter="ease-out duration-200"
+                    x-transition:enter-start="opacity-0 scale-95"
+                    x-transition:enter-end="opacity-100 scale-100"
+                    x-transition:leave="ease-in duration-150"
+                    x-transition:leave-start="opacity-100 scale-100"
+                    x-transition:leave-end="opacity-0 scale-95"
+                    class="relative w-full max-w-md rounded-3xl border border-surface-border bg-surface-card p-6 text-left shadow-xl"
+                >
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-brand-900/10 text-brand-900 flex items-center justify-center shrink-0">
+                                <x-lucide-key-round class="w-5 h-5" />
+                            </span>
+                            <h2 id="forgot-password-modal-title" class="text-base font-bold text-ink-primary">
+                                Lupa Kata Sandi?
+                            </h2>
+                        </div>
+                        <button
+                            type="button"
+                            @click="forgotModalOpen = false"
+                            aria-label="Tutup modal"
+                            class="p-1.5 rounded-xl text-ink-muted hover:text-ink-primary hover:bg-surface-light transition cursor-pointer"
+                        >
+                            <x-lucide-x class="w-4 h-4" />
+                        </button>
+                    </div>
+
+                    <p class="text-[13px] leading-relaxed text-ink-primary mb-3">
+                        Untuk pemulihan kata sandi akun, silakan hubungi Owner atau Admin operasional NasiCafe untuk dilakukan reset akun.
+                    </p>
+
+                    <div class="rounded-2xl bg-surface-light border border-surface-border p-3.5 text-xs text-ink-muted space-y-1 mb-5">
+                        <p class="font-semibold text-ink-primary">Format pesan yang disiapkan:</p>
+                        <p>Nama Lengkap, dan Email terdaftar.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <a
+                            href="{{ $waResetUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 text-[13.5px] font-semibold text-white shadow-xs transition"
+                        >
+                            <x-lucide-message-circle class="w-4 h-4 shrink-0" />
+                            <span>Hubungi Admin via WhatsApp</span>
+                        </a>
+                        <button
+                            type="button"
+                            @click="forgotModalOpen = false"
+                            class="w-full sm:w-auto h-11 rounded-xl border border-surface-border bg-white hover:bg-surface-light px-4 text-[13.5px] font-medium text-ink-primary transition cursor-pointer"
+                        >
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
